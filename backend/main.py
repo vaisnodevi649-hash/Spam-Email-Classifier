@@ -18,13 +18,13 @@ vectorizer = joblib.load("ml-model/tfidf_vectorizer.joblib")
 @app.post("/predict")
 def predict_email(request: EmailRequest):
 
-    
+
     email = [request.email_text]
 
-    
+
     email_tfidf = vectorizer.transform(email)
 
-   
+
     prediction = model.predict(email_tfidf)
 
     # sending the prediction back to the user
