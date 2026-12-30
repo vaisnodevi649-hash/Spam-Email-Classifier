@@ -1,0 +1,9 @@
+# Ignore private database credentials
+.env
+
+# Ignore Python virtual environment
+.venv/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
