@@ -3,7 +3,7 @@ from fastapi import FastAPI
 #Defines the format of incoming data
 from pydantic import BaseModel
 
-# creating the FastAPI application
+
 app = FastAPI(title="Spam Email Classifier")
 
 # defining the email data that the API will receive
@@ -18,13 +18,13 @@ vectorizer = joblib.load("ml-model/tfidf_vectorizer.joblib")
 @app.post("/predict")
 def predict_email(request: EmailRequest):
 
-    # getting the email text from the request
+    
     email = [request.email_text]
 
-    # converting the email into numerical features
+    
     email_tfidf = vectorizer.transform(email)
 
-    # predicting the email category
+   
     prediction = model.predict(email_tfidf)
 
     # sending the prediction back to the user

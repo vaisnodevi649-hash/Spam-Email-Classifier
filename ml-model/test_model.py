@@ -18,6 +18,6 @@ email_tfidf = vectorizer.transform(email)
 # checking whether the email is spam or ham
 prediction = model.predict(email_tfidf)
 
-# showing the email and its predicted category
+
 print("Email:", email[0])
 print("Prediction:", prediction[0])

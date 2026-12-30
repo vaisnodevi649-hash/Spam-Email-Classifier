@@ -1,4 +1,4 @@
-# Ignore private database credentials
+#Ignore environment variables
 .env
 
 # Ignore Python virtual environment
