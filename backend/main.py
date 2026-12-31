@@ -1,8 +1,11 @@
 import joblib
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 #Defines the format of incoming data
 from pydantic import BaseModel
+from backend.database import Base, engine
+from backend.models.user import User
 
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Spam Email Classifier")
 
@@ -17,15 +20,14 @@ vectorizer = joblib.load("ml-model/tfidf_vectorizer.joblib")
 # creating an endpoint to check whether an email is spam or ham
 @app.post("/predict")
 def predict_email(request: EmailRequest):
-
+    if not request.email_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Email text cannot be empty"
+        )
 
     email = [request.email_text]
-
-
     email_tfidf = vectorizer.transform(email)
-
-
     prediction = model.predict(email_tfidf)
 
-    # sending the prediction back to the user
     return {"prediction": prediction[0]}
